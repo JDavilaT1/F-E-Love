@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franz & Erlinda ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{margin:0;font-family:'Playfair Display',serif;background:#000;color:#fff;overflow-x:hidden}
+
+/* 🔥 OVERLAY GLOBAL OSCURO */
+#fadeOverlay{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background:black;
+ opacity:0;
+ pointer-events:none;
+ z-index:5;
+ transition:opacity 0.2s linear;
+}
+
+#intro{
+ position:fixed;
+ top:0;left:0;
+ width:100%;height:100vh;
+ background:#000;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:999;
+ font-size:20px;
+ cursor:pointer;
+ transition:opacity 1s ease;
+}
+
+.fade-out{
+ opacity:0;
+ pointer-events:none;
+}
+
+.hero{height:100vh;position:relative;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;animation:zoom 20s ease-in-out infinite alternate;filter: grayscale(100%)}
+@keyframes zoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
+
+.overlay-top{position:absolute;top:0;width:100%;height:180px;background:linear-gradient(to bottom, rgba(0,0,0,0.6), transparent)}
+.overlay-bottom{position:absolute;bottom:0;width:100%;height:250px;background:linear-gradient(to bottom, transparent, #ffffff)}
+
+.player{
+ position:absolute;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%);
+ width:320px;
+ padding:10px;
+ border-radius:15px;
+ background:rgba(0,0,0,0.5);
+ backdrop-filter:blur(12px);
+ color:white;
+ box-shadow:0 10px 30px rgba(0,0,0,0.3)
+}
+
+.player-top{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.player img{width:50px;height:50px;border-radius:10px;object-fit:cover}
+.player-info{flex:1}
+.player-info div{font-size:12px}
+.player-controls{font-size:18px;cursor:pointer}
+
+.progress{
+ width:100%;
+ height:4px;
+ background:rgba(255,255,255,0.2);
+ border-radius:10px;
+ margin-top:10px;
+ overflow:hidden;
+}
+.progress-bar{
+ width:0%;
+ height:100%;
+ background:white;
+ transition:width 0.2s linear;
+}
+
+.container{padding:30px 20px;text-align:center;background:#fff;color:#4b2e2e}
+h1{font-family:'Great Vibes',cursive;font-size:3em;margin-top:0}
+
+.anniversary-title{
+ font-family:'Great Vibes',cursive;
+ font-size:2.5em;
+ margin-bottom:5px;
+}
+
+.section-title{
+ font-family:'Great Vibes',cursive;
+ font-size:2em;
+ margin-bottom:10px;
+}
+
+.card{background:#fff8f3;border-radius:15px;padding:20px;margin:20px auto;max-width:90%;opacity:0;transform:translateY(20px);transition:1s}
+.card.show{opacity:1;transform:translateY(0)}
+
+.gallery img{width:100%;border-radius:10px;margin-top:10px;cursor:pointer}
+
+/* NUEVA SECCION AGRADECIMIENTO */
+.gracias-section::before{
+ content:"";
+ position:absolute;
+ top:0;
+ width:100%;
+ height:400px;
+ background:linear-gradient(
+   to bottom,
+   rgb(255, 255, 255),
+   transparent
+ );
+ z-index:1;
+}
+
+.gracias-section{
+ position:relative;
+ height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:white;
+ overflow:hidden;
+}
+
+.gracias-bg{
+ position:absolute;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ filter:blur(10px) brightness(0.4);
+ transform:scale(1.1);
+}
+
+.gracias-content{
+ position:relative;
+ max-width:90%;
+ z-index:2;
+}
+
+.gracias-title{
+ font-family:'Great Vibes',cursive;
+ font-size:3em;
+ margin-bottom:20px;
+}
+
+.gracias-text{
+ font-size:18px;
+ line-height:1.6;
+}
+
+/* SCRATCH */
+.scratch-container{
+ position:relative;
+}
+
+#scratchCanvas{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ border-radius:15px;
+ z-index:1;
+}
+
+.scratch-text{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ font-family:'Great Vibes',cursive;
+ font-size:1.8em;
+ color:#777;
+ pointer-events:none;
+ transition:opacity 0.5s;
+ z-index:2;
+}
+
+/* CARRUSEL */
+.carousel{
+ display:flex;
+ overflow-x:auto;
+ gap:10px;
+ scroll-snap-type:x mandatory;
+ position:relative;
+}
+
+/* ocultar scrollbar */
+.carousel::-webkit-scrollbar{
+ display:none;
+}
+
+.carousel img{
+ width:100%;
+ border-radius:10px;
+ scroll-snap-align:center;
+}
+
+/* INDICADOR */
+.carousel-hint{
+ position:absolute;
+ bottom:10px;
+ right:15px;
+ font-size:12px;
+ color: #fff;
+ opacity:0.7;
+ display:flex;
+ align-items:center;
+ gap:5px;
+ animation:fadeHint 2s infinite;
+}
+
+@keyframes fadeHint{
+ 0%,100%{opacity:0.3}
+ 50%{opacity:1}
+}
+
+/* CARRUSEL AUTO */
+.auto-carousel{
+ overflow:hidden;
+ width:100%;
+ margin-top:10px;
+}
+
+.auto-track{
+ display:flex;
+ gap:10px;
+ width:max-content;
+ animation:scroll 20s linear infinite;
+}
+
+.auto-track img{
+ width:200px;
+ border-radius:10px;
+}
+
+@keyframes scroll{
+ 0%{transform:translateX(0)}
+ 100%{transform:translateX(-50%)}
+}
+
+#modal{position:fixed;top:0;left:0;width:100%;height:100%;background:black;display:none;align-items:center;justify-content:center}
+#modal img{max-width:90%;max-height:90%}
+
+.heart{position:fixed;bottom:-20px;animation:float 6s linear infinite}
+@keyframes float{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-100vh);opacity:0}}
+
+.hidden-msg{display:none;margin-top:10px}
+
+.btn{
+ margin-top:10px;
+ padding:10px 15px;
+ border:none;
+ border-radius:10px;
+ background:#4b2e2e;
+ color:white;
+ font-family:'Playfair Display',serif;
+ cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="intro" onclick="entrar()">Toca ❤️ Aquí</div>
+
+<div class="hero">
+  <img id="bg" src="foto-principal.jpg">
+  <div class="overlay-top"></div>
+
+  <div class="player">
+    <div class="player-top">
+      <img src="cover.jpg">
+      <div class="player-info">
+        <div><strong>Quiero Decirte</strong></div>
+        <div>Franz & Erlinda ❤️</div>
+      </div>
+      <div class="player-controls" onclick="toggle()" id="btn">⏸️</div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <audio id="audio" src="musica.mp3"></audio>
+  </div>
+
+  <div class="overlay-bottom"></div>
+</div>
+
+<div class="container">
+  <h1>Franz ❤️ Erlinda</h1>
+
+  <div class="card" style="opacity:1; transform:none;">
+    <div class="anniversary-title">1 año juntos ❤️</div>
+    <p style="font-style:italic; margin-top:0;">
+      El mejor capítulo de mi vida comenzó contigo
+    </p>
+  </div>
+
+  <div class="card">
+    <p style="font-style: italic; margin-bottom:10px;">
+      365 días amándote… y toda una vida por delante ❤️
+    </p>
+
+    <div class="gallery">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+    </div>
+  </div>
+
+  <!-- SCRATCH -->
+  <div class="card scratch-container" style="opacity:1; transform:none;">
+    <div class="scratch-text" id="scratchText">Raspa para descubrir ❤️</div>
+    <canvas id="scratchCanvas"></canvas>
+
+    <h3>Te amo Erlinda ❤️</h3>
+    <p>
+      Desde que llegaste a mi vida, todo cambió para mejor.
+      Cada día contigo es un regalo que no dejo de agradecer.
+      Gracias por tu amor, por tu paciencia, por cada risa y cada abrazo.
+      Eres mi lugar seguro, mi felicidad y mi historia favorita.
+      Si pudiera volver a empezar, te elegiría una y mil veces más.
+      Feliz aniversario, mi amor ✨
+    </p>
+  </div>
+
+  <!-- CARRUSEL CON INDICADOR -->
+  <div class="card">
+    <div class="carousel">
+      <img src="foto3.jpg">
+      <img src="foto4.jpg">
+      <img src="foto5.jpg">
+
+      <div class="carousel-hint">Desliza 👉</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="btn" onclick="mostrarMensaje(this)">💭 Presiona Aquí 👀</button>
+    <p class="hidden-msg">Eres lo mejor que me ha pasado en este mundo ❤️</p>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Por más momentos juntos ❤️</div>
+
+    <div class="auto-carousel">
+      <div class="auto-track">
+        <img src="foto6.jpg">
+        <img src="foto7.jpg">
+        <img src="foto8.jpg">
+        <img src="foto6.jpg">
+        <img src="foto7.jpg">
+        <img src="foto8.jpg">
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="opacity:1; transform:none;">
+    <p style="font-size:18px; font-style:italic;">
+      Y si esto fuera un sueño… no quisiera despertar ❤️
+    </p>
+  </div>
+</div>
+
+<!-- NUEVA SECCION FINAL -->
+<div class="gracias-section">
+  <img src="gracias-bg.jpg" class="gracias-bg">
+  
+  <!-- 🔥 CAPA DEGRADADA -->
+  <div class="gracias-overlay"></div>
+
+  <div class="gracias-content">
+    <div class="gracias-title">Gracias por todo ❤️</div>
+    <div class="gracias-text">
+      Gracias por cada momento, cada sonrisa y cada recuerdo.<br><br>
+      Por estar a mi lado en los días buenos y en los no tan buenos.<br><br>
+      Eres mi todo… y siempre lo serás ✨
+    </div>
+  </div>
+</div>
+
+<div id="modal" onclick="cerrar()"><img id="imgModal"></div>
+
+<script>
+function vibrar(){ if(navigator.vibrate) navigator.vibrate(50); }
+
+function entrar(){
+ const intro=document.getElementById('intro');
+ intro.classList.add('fade-out');
+
+ setTimeout(()=>{
+  intro.style.display='none';
+  audio.play();
+ },1000);
+
+ vibrar();
+}
+
+const audio=document.getElementById('audio');
+const btn=document.getElementById('btn');
+const progressBar=document.getElementById('progressBar');
+
+function toggle(){
+ if(audio.paused){
+  audio.play();
+  btn.innerText="⏸️";
+ }else{
+  audio.pause();
+  btn.innerText="▶️";
+ }
+ vibrar();
+}
+
+audio.addEventListener("timeupdate",()=>{
+ const progress = (audio.currentTime / audio.duration) * 100;
+ progressBar.style.width = progress + "%";
+});
+
+/* SCRATCH */
+const canvas = document.getElementById("scratchCanvas");
+const ctx = canvas.getContext("2d");
+const text = document.getElementById("scratchText");
+
+function resizeCanvas(){
+ canvas.width = canvas.offsetWidth;
+ canvas.height = canvas.offsetHeight;
+
+ ctx.globalCompositeOperation = "source-over";
+ ctx.fillStyle = "#ccc";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ ctx.globalCompositeOperation = "destination-out";
+}
+resizeCanvas();
+
+let drawing=false;
+
+function scratch(e){
+ if(!drawing) return;
+
+ text.style.opacity = "0";
+
+ const rect = canvas.getBoundingClientRect();
+ const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+ const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+
+ ctx.beginPath();
+ ctx.arc(x,y,20,0,Math.PI*2);
+ ctx.fill();
+}
+
+canvas.addEventListener("mousedown",()=>drawing=true);
+canvas.addEventListener("mouseup",()=>drawing=false);
+canvas.addEventListener("mousemove",scratch);
+
+canvas.addEventListener("touchstart",()=>drawing=true);
+canvas.addEventListener("touchend",()=>drawing=false);
+canvas.addEventListener("touchmove",scratch);
+
+const cards=document.querySelectorAll('.card');
+window.addEventListener('scroll',()=>{
+ cards.forEach(el=>{
+  const top=el.getBoundingClientRect().top;
+  if(top<window.innerHeight-50) el.classList.add('show');
+ });
+});
+
+function abrir(img){
+ document.getElementById('modal').style.display='flex';
+ document.getElementById('imgModal').src=img.src;
+ vibrar();
+}
+function cerrar(){document.getElementById('modal').style.display='none'}
+
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart'; h.innerText='💖';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(Math.random()*20+10)+'px';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},400);
+
+function mostrarMensaje(btn){
+ const msg = btn.nextElementSibling;
+ msg.style.display='block';
+ btn.style.display='none';
+ vibrar();
+}
+</script>
+</body>
+</html>
